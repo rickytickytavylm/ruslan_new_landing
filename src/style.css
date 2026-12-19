@@ -355,6 +355,12 @@ footer p {
 .family h2 {
   font-size: 5.25vw;
 }
+.steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
 .steps article {
   border-top: var(--rule);
 }
@@ -1249,8 +1255,8 @@ footer .row {
 .photo-link {
   margin-left: 1.55em;
 }
-.steps .family-more {
-  margin: 1em 0 0;
+.steps .line:last-child {
+  margin-bottom: 0;
 }
 .edition {
   padding: 0 var(--edge) 4vw;

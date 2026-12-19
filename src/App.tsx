@@ -185,9 +185,6 @@ function Family() {
             </div>
           </article>
         ))}
-        <a className="line family-more" href={link("podrostki")}>
-          Памятка для родителей <Arrow />
-        </a>
       </div>
     </section>
   );
