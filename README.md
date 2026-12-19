@@ -13,7 +13,7 @@ Node.js 22.12+ или 24. В корне проекта выполните `npm c
 3. Отправьте изменения в main. Если файлы уже там, откройте Actions → GitHub Pages → Run workflow. Для другой ветки поменяйте main в .github/workflows/pages.yml.
 4. Ссылка появится в результате Actions. При сборке адрес передаётся в SITE_URL для canonical, Open Graph и sitemap. Для ручной публикации на другой площадке передайте публичный URL через переменную окружения SITE_URL при запуске npm run build. Иначе адреса ресурсов относительные.
 
-Для хостинга без сборки достаточно содержимого dist. Исходники и автономное превью публиковать вместе с dist не нужно. Никаких серверных обработчиков или отправки данных в CRM нет.
+Для ручного размещения сначала пересоберите dist с SITE_URL. См. SEO.md. Исходники и автономное превью публиковать вместе с dist не нужно. Никаких серверных обработчиков или отправки данных в CRM нет.
 
 ## Редактирование
 
@@ -34,7 +34,7 @@ Node.js 22.12+ или 24. В корне проекта выполните `npm c
 Интервью https://rutube.ru/video/d476f71ff1210ad9ac3d8e3f3ec80c8d/
 Подростковый центр https://xn--d1aaofmhbafggndkf4k.xn--p1ai/
 
-V3. Фотографии и обложки хранятся локально. Кадрирование и цветокоррекция галереи выполнены в CSS. На карточке института показано занятие из профиля преподавателя, на карточке «Ключей» — интерьер центра. Логотип клуба предоставлен заказчиком. Для замены фотографий измените strips в App.tsx. Книги переключаются нажатием, свайпом и стрелками клавиатуры. При уменьшенном движении галерея статична.
+V5. Фотографии и обложки хранятся локально. Кадрирование и цветокоррекция галереи выполнены в CSS. На карточке института показано занятие из профиля преподавателя, на карточке «Ключей» — интерьер центра. Логотип клуба предоставлен заказчиком. Для замены фотографий измените strips в App.tsx. В каждом из трёх рядов по четыре уникальных кадра. При прокрутке высота мобильного Hero сохраняется до изменения ширины окна. Книги переключаются нажатием, свайпом и стрелками клавиатуры. При уменьшенном движении галерея статична.
 
 - center — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/centr-img-0303.webp
 - ruslan — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/sotrudnik-molodcov.webp
@@ -45,13 +45,11 @@ V3. Фотографии и обложки хранятся локально. К
 - https://obrazm.ru/img/books/pyat-vetrov.webp
 - lecture.webp — https://obrazm.ru/img/teachers/molodtsov.webp
 - rudn.jpg — https://dpo-phil.rudn.ru/wp-content/uploads/2025/07/molodczov.jpg
-- portrait.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/persons/molodcov.webp
 - service.webp — https://obrazm.ru/img/books/filosofiya-sluzheniya.webp
 - future.webp — https://obrazm.ru/img/books/psihologiya-budushchego.webp
 - fear.webp — https://obrazm.ru/img/books/fear-chair-card-bg-v1.webp
 - guide.webp — https://obrazm.ru/img/books/rukovodstvo-card-bg-v1.webp
 - olivia.webp — https://obrazm.ru/img/books/olivia-card-bg-v1.webp
 - hall.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-hall.webp
-- rest.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-rest.webp
-- kitchen.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-table.webp
-- training.jpg — https://obrazm.ru/img/osnr-poster.jpg
+- graduates.webp и interview.webp — оригиналы заказчика.
+- gong.webp — расширенная и восстановленная с помощью ИИ версия фото заказчика. Исходник в originals. Перед публикацией проверьте сходство и согласие участников на размещение фотографий.

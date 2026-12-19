@@ -12,9 +12,8 @@ import {
   steps,
   teen,
 } from "./data";
-const asset = (file: string) =>
-  (globalThis as typeof globalThis & { offlineImages?: Record<string, string> })
-    .offlineImages?.[file] ?? "./" + file;
+import { images } from "./images";
+import { asset, link, personPages } from "./pages";
 function Arrow() {
   return (
     <svg
@@ -32,17 +31,46 @@ function Arrow() {
 }
 function Hero() {
   const menu = useRef<HTMLDialogElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = hero.current!;
+    // Browser chrome can resize a phone vertically while the page scrolls.
+    // Re-measure only when the layout width or orientation changes.
+    let width = 0;
+    const sync = () => {
+      const next = document.documentElement.clientWidth;
+      if (next === width) return;
+      width = next;
+      node.style.removeProperty("--heroHeight");
+      delete node.dataset.crop;
+      if (
+        !matchMedia("(orientation: portrait)").matches ||
+        !(matchMedia("(pointer: coarse)").matches || next <= 950)
+      )
+        return;
+      const height = node.getBoundingClientRect().height;
+      node.style.setProperty("--heroHeight", height + "px");
+      node.dataset.crop = next / height >= 0.64 ? "wide" : "phone";
+    };
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, []);
   return (
-    <section className="hero" id="top">
+    <section ref={hero} className="hero" id="top">
       <picture>
         <source
           media="(max-aspect-ratio: 1/1)"
+          width={2160}
+          height={3840}
           srcSet={asset("molodtsov-hero-mobile-4k.webp")}
         />
         <img
           fetchPriority="high"
           src={asset("molodtsov-hero-4k.webp")}
-          alt="Руслан Молодцов"
+          alt="Руслан Молодцов, клинический психолог"
+          width={3840}
+          height={2160}
         />
       </picture>
       <header>
@@ -68,14 +96,25 @@ function Hero() {
           <i />
         </button>
       </header>
-      <dialog ref={menu}>
+      <dialog ref={menu} aria-label="Меню">
         <div>
           <span className="logo">Молодцов</span>
           <button
             aria-label="Закрыть меню"
             onClick={() => menu.current?.close()}
           >
-            ×
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 5L19 19M19 5L5 19" />
+            </svg>
           </button>
         </div>
         {nav.map(([id, t]) => (
@@ -86,13 +125,13 @@ function Hero() {
         ))}
       </dialog>
       <div className="statement">
-        <h1>
+        <div className="motto">
           Искусство
           <br />
           менять
           <br />
           жизнь
-        </h1>
+        </div>
         <p>
           Более 25 лет в&nbsp;психологии. Помощь подросткам, взрослым и&nbsp;их
           семьям.
@@ -146,15 +185,18 @@ function Family() {
             </div>
           </article>
         ))}
+        <a className="line family-more" href={link("podrostki")}>
+          Памятка для родителей <Arrow />
+        </a>
       </div>
     </section>
   );
 }
+// Four independent frames per loop. No repeated nodes or duplicate photos.
 const strips = [
-  ["training.jpg", "hall.webp", "rudn.jpg", "guide.webp"],
-  ["group.webp", "ruslan.webp", "fear.webp", "lecture.webp"],
-  ["olivia.webp", "lecture.webp", "school.webp", "portrait.webp"],
-  ["center.webp", "rudn.jpg", "rest.webp", "kitchen.webp"],
+  ["center.webp", "graduates.webp", "guide.webp", "lecture.webp"],
+  ["gong.webp", "fear.webp", "rudn.jpg", "system.webp"],
+  ["olivia.webp", "interview.webp", "hall.webp", "ruslan.webp"],
 ];
 function Wall() {
   const [paused, set] = useState(false);
@@ -169,14 +211,19 @@ function Wall() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={ref} className={"wall " + (paused ? "paused" : "")}>
+    <div
+      ref={ref}
+      className={"wall " + (paused ? "paused" : "")}
+      role="group"
+      aria-label="Фотогалерея. Выпускники, занятия, книги и интервью"
+    >
       <div className="vanish" aria-hidden="true">
         <div className="plane">
           {strips.map((row, i) => (
             <div className="reel" key={i}>
-              {[...row, ...row, ...row].map((src, j) => (
-                <div className={"still " + src.split(".")[0]} key={j}>
-                  <img loading="lazy" src={asset(src)} alt="" />
+              {row.map((src) => (
+                <div className={"still " + src.split(".")[0]} key={src}>
+                  <img loading="lazy" src={asset(src)} alt={images[src].alt} />
                 </div>
               ))}
             </div>
@@ -190,7 +237,17 @@ function Wall() {
           (paused ? "Запустить" : "Остановить") + " движение фотографий"
         }
       >
-        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="currentColor"
+        >
+          <path
+            d={paused ? "M6 3L21 12L6 21Z" : "M5 4H10V20H5ZM14 4H19V20H14Z"}
+          />
+        </svg>
       </button>
     </div>
   );
@@ -222,7 +279,7 @@ function Projects() {
                 className={img.split(".")[0]}
                 loading="lazy"
                 src={asset(img)}
-                alt=""
+                alt={images[img].alt}
               />
             </div>
             <h3>
@@ -260,7 +317,7 @@ function Books() {
     >
       <div className="book-head">
         <h2>Книги</h2>
-        <a className="line" href={institute + "/shop"}>
+        <a className="line" href={link("knigi")}>
           Все книги <Arrow />
         </a>
       </div>
@@ -316,7 +373,7 @@ function Books() {
               <img
                 draggable={false}
                 loading="lazy"
-                alt=""
+                alt={images[pic + ".webp"].alt}
                 src={asset(pic + ".webp")}
               />
             </button>
@@ -349,19 +406,21 @@ function App() {
         <Hero />
         <section id="about" className="profile-spread">
           <div className="intro">
-            <h2>
-              Руслан
-              <br />
+            <h1>
+              Руслан <br />
               Молодцов
-            </h2>
+            </h1>
             <div>
               <p className="lead">
-                Клинический психолог, преподаватель и&nbsp;автор книг.
-                Основатель института «Образ Мысли» и&nbsp;реабилитационного
-                центра «Ключи».
+                Клинический психолог, преподаватель и&nbsp;автор книг. Основал
+                подростковый центр и&nbsp;институт «Образ Мысли», а&nbsp;также
+                центр реабилитации «Ключи».
               </p>
               <a href="#bio" className="line">
                 Профессиональный путь <Arrow />
+              </a>
+              <a href={link("foto")} className="line photo-link">
+                Фото <Arrow />
               </a>
             </div>
           </div>
@@ -369,7 +428,7 @@ function App() {
           <div className="numbers">
             {[
               ["25+", "лет практики"],
-              ["12 000", "студентов института"],
+              ["12 000", "студентов и выпускников"],
               ["40+", "преподавателей института"],
             ].map(([n, t]) => (
               <div key={n}>
@@ -386,7 +445,7 @@ function App() {
           <img
             loading="lazy"
             src={asset("ruslan.webp")}
-            alt="Руслан Молодцов в кресле"
+            alt={images["ruslan.webp"].alt}
           />
           <div>
             <small>Интервью на RUTUBE · 2025</small>
@@ -406,7 +465,7 @@ function App() {
         </section>
         <section id="bio" className="pad split">
           <div>
-            <small>Образование</small>
+            <small>Руслан Викторович Молодцов</small>
             <h2>
               Профессиональный
               <br />
@@ -414,6 +473,18 @@ function App() {
             </h2>
           </div>
           <div>
+            <article>
+              <h3>Практика и преподавание</h3>
+              <p>
+                Руслан Викторович Молодцов — клинический психолог и
+                преподаватель высшей школы. Работает с зависимостями и семейными
+                отношениями. В институте «Образ Мысли» обучает психологов
+                консультированию.
+              </p>
+              <a className="line" href={personPages[1]}>
+                Профиль в центре «Ключи» <Arrow />
+              </a>
+            </article>
             {bio.map(([y, t, d]) => (
               <article key={y}>
                 <small>{y}</small>
@@ -421,6 +492,17 @@ function App() {
                 <p>{d}</p>
               </article>
             ))}
+            <article>
+              <small>Профессиональное сообщество</small>
+              <h3>Профессиональная психотерапевтическая лига</h3>
+              <p>
+                Действительный член, тренер и супервизор межрегионального
+                класса.
+              </p>
+              <a className="line" href={personPages[2]}>
+                Профиль в «Образе Мысли» <Arrow />
+              </a>
+            </article>
             <article>
               <small>Преподавание</small>
               <h3>Российский университет дружбы народов</h3>

@@ -1,0 +1,131 @@
+export const images: Record<
+  string,
+  { file: string; width: number; height: number; alt: string }
+> = {
+  "molodtsov-hero-4k.webp": {
+    file: "ruslan-molodtsov-klinicheskiy-psiholog.webp",
+    width: 3840,
+    height: 2160,
+    alt: "Руслан Молодцов, клинический психолог",
+  },
+  "molodtsov-hero-mobile-4k.webp": {
+    file: "ruslan-molodtsov-portret.webp",
+    width: 2160,
+    height: 3840,
+    alt: "Руслан Молодцов, портрет",
+  },
+  "ruslan.webp": {
+    file: "ruslan-molodtsov-psiholog.webp",
+    width: 800,
+    height: 1000,
+    alt: "Руслан Молодцов с блокнотом в кресле",
+  },
+  "lecture.webp": {
+    file: "ruslan-molodtsov-lektsiya-obraz-mysli.webp",
+    width: 800,
+    height: 533,
+    alt: "Руслан Молодцов ведёт занятие в институте «Образ Мысли»",
+  },
+  "rudn.jpg": {
+    file: "ruslan-viktorovich-molodtsov-rudn.jpg",
+    width: 720,
+    height: 720,
+    alt: "Руслан Викторович Молодцов, фотография из профиля преподавателя РУДН",
+  },
+  "gong.webp": {
+    file: "ruslan-molodtsov-gong.webp",
+    width: 1536,
+    height: 1024,
+    alt: "Руслан Молодцов у гонга на фоне гор",
+  },
+  "graduates.webp": {
+    file: "obraz-mysli-vypuskniki.webp",
+    width: 500,
+    height: 421,
+    alt: "Выпускники «Образа Мысли» с документами об окончании обучения",
+  },
+  "interview.webp": {
+    file: "ruslan-molodtsov-intervyu-posle-40.webp",
+    width: 2048,
+    height: 1152,
+    alt: "Обложка интервью с Русланом Молодцовым «Что делать после 40?»",
+  },
+  "group.webp": {
+    file: "obraz-mysli-gruppovye-vstrechi.webp",
+    width: 1600,
+    height: 900,
+    alt: "Комната для групповых встреч подросткового центра «Образ Мысли»",
+  },
+  "school.webp": {
+    file: "obraz-mysli-uchebnyy-klass.webp",
+    width: 1600,
+    height: 900,
+    alt: "Учебный класс центра «Образ Мысли» для подростков",
+  },
+  "hall.webp": {
+    file: "tsentr-klyuchi-holl.webp",
+    width: 1000,
+    height: 667,
+    alt: "Холл реабилитационного центра «Ключи»",
+  },
+  "center.webp": {
+    file: "obraz-mysli-podrostkovyy-tsentr.webp",
+    width: 1600,
+    height: 1200,
+    alt: "Здание подросткового центра «Образ Мысли» в Подмосковье",
+  },
+  "system.webp": {
+    file: "sistema-molodtsova.webp",
+    width: 827,
+    height: 477,
+    alt: "Логотип клуба «Система»",
+  },
+  "olivia.webp": {
+    file: "ruslan-molodtsov-oliviya.webp",
+    width: 900,
+    height: 675,
+    alt: "Обложка сказки «Оливия и зелье счастья»",
+  },
+  "guide.webp": {
+    file: "ruslan-molodtsov-rukovodstvo.webp",
+    width: 900,
+    height: 675,
+    alt: "Обложка пособия Руслана Молодцова по консультированию",
+  },
+  "fear.webp": {
+    file: "ruslan-molodtsov-kreslo-straha.webp",
+    width: 900,
+    height: 675,
+    alt: "Книга Руслана Молодцова «Кресло страха»",
+  },
+  "vazhnyj-vozrast.webp": {
+    file: "ruslan-molodtsov-samyy-vazhnyy-vozrast.webp",
+    width: 1000,
+    height: 1418,
+    alt: "Обложка книги Руслана Молодцова «Самый важный возраст»",
+  },
+  "muzhchina-i-zhenshchina.webp": {
+    file: "ruslan-molodtsov-muzhchina-i-zhenshchina.webp",
+    width: 840,
+    height: 1191,
+    alt: "Обложка книги Руслана Молодцова «Мужчина и женщина»",
+  },
+  "pyat-vetrov.webp": {
+    file: "ruslan-molodtsov-pyat-vetrov.webp",
+    width: 904,
+    height: 1280,
+    alt: "Обложка книги Руслана Молодцова «Пять ветров»",
+  },
+  "future.webp": {
+    file: "ruslan-molodtsov-psihologiya-personalnogo-budushchego.webp",
+    width: 912,
+    height: 912,
+    alt: "Обложка книги Руслана Молодцова «Психология персонального будущего»",
+  },
+  "service.webp": {
+    file: "ruslan-molodtsov-filosofiya-sluzheniya.webp",
+    width: 1000,
+    height: 1024,
+    alt: "Обложка книги Руслана Молодцова «Философия служения»",
+  },
+};

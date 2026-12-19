@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./ && vite build --ssr src/render.tsx --outDir .render && node .render/render.js",
+    "build": "tsc --noEmit && vite build --base=./ && vite build --ssr src/render.tsx --outDir .render && node .render/render.js && node verify.mjs",
     "preview": "vite preview",
     "offline": "npm run build && node preview.mjs"
   },
