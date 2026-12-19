@@ -419,9 +419,6 @@ function App() {
               <a href="#bio" className="line">
                 Профессиональный путь <Arrow />
               </a>
-              <a href={link("foto")} className="line photo-link">
-                Фото <Arrow />
-              </a>
             </div>
           </div>
           <Wall />
