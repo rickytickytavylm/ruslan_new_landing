@@ -18,14 +18,14 @@ export const projects = [
     "Институт «Образ Мысли»",
     "Образование",
     "Программы для тех, кто осваивает профессию психолога, и для практиков, которым нужна супервизия.",
-    "institute.jpg",
+    "lecture.webp",
     institute,
   ],
   [
     "Центр «Ключи»",
     "Зависимости",
     "Реабилитация при алкогольной и наркотической зависимости. Отдельные консультации и группы для близких.",
-    "keyhole",
+    "hall.webp",
     keys,
   ],
   [
@@ -39,7 +39,7 @@ export const projects = [
     "Клуб «Система»",
     "Сообщество",
     "Участники встречаются в прямом эфире, обсуждают личные ситуации с психологами и занимаются по записям курсов.",
-    "system",
+    "system.webp",
     institute + "/club",
   ],
 ];
@@ -61,6 +61,18 @@ export const books = [
     "О поиске своего пути и о том, как выбирать направление в периоды перемен.",
     institute + "/shop/books/pyat-vetrov",
     "pyat-vetrov",
+  ],
+  [
+    "Психология персонального будущего",
+    "",
+    institute + "/shop/books/psihologiya-personalnogo-budushchego",
+    "future",
+  ],
+  [
+    "Философия служения",
+    "",
+    institute + "/shop/books/filosofiya-sluzheniya",
+    "service",
   ],
 ];
 export const steps = [

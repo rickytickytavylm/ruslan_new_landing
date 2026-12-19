@@ -34,21 +34,24 @@ Node.js 22.12+ или 24. В корне проекта выполните `npm c
 Интервью https://rutube.ru/video/d476f71ff1210ad9ac3d8e3f3ec80c8d/
 Подростковый центр https://xn--d1aaofmhbafggndkf4k.xn--p1ai/
 
-Фото центра и портрет взяты с сайта подросткового центра. Книжные обложки взяты с сайта института. Архитектура и пейзажи — иллюстрации. Графика клуба и замочная скважина выполнены в CSS. В компоненте Wall можно поменять фотографии, в style.css — скорость рядов (animation-duration). В режиме уменьшенного движения обе ленты статичны.
+V3. Фотографии и обложки хранятся локально. Кадрирование и цветокоррекция галереи выполнены в CSS. На карточке института показано занятие из профиля преподавателя, на карточке «Ключей» — интерьер центра. Логотип клуба предоставлен заказчиком. Для замены фотографий измените strips в App.tsx. Книги переключаются нажатием, свайпом и стрелками клавиатуры. При уменьшенном движении галерея статична.
 
 - center — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/centr-img-0303.webp
-
 - ruslan — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/sotrudnik-molodcov.webp
-
 - school — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/centr-dsc02674.webp
-
 - group — https://xn--d1aaofmhbafggndkf4k.xn--p1ai/storage/foto/centr-dsc02713.webp
-
-- woods — https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=85
-- lake — https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=85
-- wave — https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=85
-- river — https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1200&q=85
-- institute — https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=85
 - https://obrazm.ru/img/books/vazhnyj-vozrast.webp
 - https://obrazm.ru/img/books/muzhchina-i-zhenshchina.webp
 - https://obrazm.ru/img/books/pyat-vetrov.webp
+- lecture.webp — https://obrazm.ru/img/teachers/molodtsov.webp
+- rudn.jpg — https://dpo-phil.rudn.ru/wp-content/uploads/2025/07/molodczov.jpg
+- portrait.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/persons/molodcov.webp
+- service.webp — https://obrazm.ru/img/books/filosofiya-sluzheniya.webp
+- future.webp — https://obrazm.ru/img/books/psihologiya-budushchego.webp
+- fear.webp — https://obrazm.ru/img/books/fear-chair-card-bg-v1.webp
+- guide.webp — https://obrazm.ru/img/books/rukovodstvo-card-bg-v1.webp
+- olivia.webp — https://obrazm.ru/img/books/olivia-card-bg-v1.webp
+- hall.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-hall.webp
+- rest.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-rest.webp
+- kitchen.webp — https://xn--e1agfeisn3ap3e.xn--p1ai/images/about/g-table.webp
+- training.jpg — https://obrazm.ru/img/osnr-poster.jpg

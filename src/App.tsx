@@ -151,12 +151,12 @@ function Family() {
   );
 }
 const strips = [
-  ["group.webp", "lake.jpg", "institute.jpg", "wave.jpg"],
-  ["river.jpg", "ruslan.webp", "wave.jpg", "lake.jpg"],
-  ["wave.jpg", "institute.jpg", "woods.jpg", "river.jpg"],
-  ["lake.jpg", "woods.jpg", "wave.jpg", "ruslan.webp"],
+  ["training.jpg", "hall.webp", "rudn.jpg", "guide.webp"],
+  ["group.webp", "ruslan.webp", "fear.webp", "lecture.webp"],
+  ["olivia.webp", "lecture.webp", "school.webp", "portrait.webp"],
+  ["center.webp", "rudn.jpg", "rest.webp", "kitchen.webp"],
 ];
-function Wall({ library = false }: { library?: boolean }) {
+function Wall() {
   const [paused, set] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -168,19 +168,11 @@ function Wall({ library = false }: { library?: boolean }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const lines = library
-    ? [0, 1, 2].map((n) => books.map((_, i) => books[(i + n) % 3][3] + ".webp"))
-    : strips;
   return (
-    <div
-      ref={ref}
-      className={
-        "wall " + (paused ? "paused " : "") + (library ? "paperwall" : "")
-      }
-    >
+    <div ref={ref} className={"wall " + (paused ? "paused" : "")}>
       <div className="vanish" aria-hidden="true">
         <div className="plane">
-          {lines.map((row, i) => (
+          {strips.map((row, i) => (
             <div className="reel" key={i}>
               {[...row, ...row, ...row].map((src, j) => (
                 <div className={"still " + src.split(".")[0]} key={j}>
@@ -195,8 +187,7 @@ function Wall({ library = false }: { library?: boolean }) {
         className="freeze"
         onClick={() => set(!paused)}
         aria-label={
-          (paused ? "Запустить" : "Остановить") +
-          (library ? " движение обложек" : " движение фотографий")
+          (paused ? "Запустить" : "Остановить") + " движение фотографий"
         }
       >
         <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
@@ -204,54 +195,177 @@ function Wall({ library = false }: { library?: boolean }) {
     </div>
   );
 }
-function ProjectArt({ img }: { img: string }) {
-  if (img === "system")
-    return (
-      <div className="system-art" aria-hidden="true">
-        <div className="orbit">
-          {Array.from({ length: 29 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                transform:
-                  "rotate(" +
-                  (i * 4.4 - 62) +
-                  "deg) translateX(" +
-                  (i - 14) * 1.25 +
-                  "%)",
-              }}
-            />
-          ))}
-        </div>
-        <b>Система</b>
-      </div>
-    );
-  if (img === "keyhole")
-    return (
-      <div className="key-art" aria-hidden="true">
-        <img src={asset("river.jpg")} alt="" loading="lazy" />
-      </div>
-    );
-  return <img loading="lazy" src={asset(img)} alt="" />;
-}
 
+const categories = ["Все", "Помощь", "Обучение", "Сообщество"];
+const groups = [2, 1, 1, 3];
+function Projects() {
+  const [filter, set] = useState(0);
+  const visible = projects.filter((_, i) => !filter || groups[i] === filter);
+  return (
+    <section className="pad projects" id="projects">
+      <h2>Проекты</h2>
+      <div className="filters" role="group" aria-label="Направление проекта">
+        {categories.map((name, i) => (
+          <button key={i} aria-pressed={i === filter} onClick={() => set(i)}>
+            {name}
+          </button>
+        ))}
+        <span aria-live="polite">
+          {visible.length} {visible.length === 1 ? "проект" : "проекта"}
+        </span>
+      </div>
+      <div className="tiles" key={filter}>
+        {visible.map(([title, type, text, img, url]) => (
+          <a className="tile" href={url} key={title}>
+            <div className="frame">
+              <img
+                className={img.split(".")[0]}
+                loading="lazy"
+                src={asset(img)}
+                alt=""
+              />
+            </div>
+            <h3>
+              {title}
+              <Arrow />
+            </h3>
+            <small>{type}</small>
+            <p>{text}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Books() {
+  const [cursor, set] = useState(0);
+  const start = useRef<number | null>(null);
+
+  const n = books.length;
+  const wrap = (i: number) => ((i % n) + n) % n;
+  const active = wrap(cursor);
+  const shift = (delta: number) => set((i) => i + delta);
+  const [title, , url] = books[active];
+  return (
+    <section
+      id="books"
+      className="books3 pad"
+      aria-label="Карусель книг"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          shift(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+    >
+      <div className="book-head">
+        <h2>Книги</h2>
+        <a className="line" href={institute + "/shop"}>
+          Все книги <Arrow />
+        </a>
+      </div>
+      <div
+        className="fan"
+        onPointerDown={(e) => {
+          start.current = e.clientX;
+          if (e.button !== 0) {
+            start.current = null;
+            return;
+          }
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerCancel={() => (start.current = null)}
+        onPointerUp={(e) => {
+          if (start.current === null) return;
+          const dx = e.clientX - start.current;
+          start.current = null;
+          if (Math.abs(dx) > 32) {
+            shift(dx < 0 ? 1 : -1);
+          } else {
+            const card = document
+              .elementFromPoint(e.clientX, e.clientY)
+              ?.closest("[data-book]");
+            if (card) {
+              const idx = Number(card.getAttribute("data-book"));
+              if (idx === active) window.location.assign(url);
+              else shift(Number(card.getAttribute("data-pos")));
+            }
+          }
+        }}
+      >
+        {[-3, -2, -1, 0, 1, 2, 3].map((pos) => {
+          const i = wrap(cursor + pos);
+          const [name, , , pic] = books[i];
+          return (
+            <button
+              key={cursor + pos}
+              tabIndex={pos === 0 ? 0 : -1}
+              aria-hidden={Math.abs(pos) > 2}
+              className={"volume " + pic}
+              data-book={i}
+              data-pos={pos}
+              aria-label={name}
+              aria-current={pos === 0}
+              onClick={(e) => {
+                if (e.detail === 0) {
+                  if (i === active) window.location.assign(url);
+                  else shift(pos);
+                }
+              }}
+            >
+              <img
+                draggable={false}
+                loading="lazy"
+                alt=""
+                src={asset(pic + ".webp")}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <div className="book-nav">
+        <button aria-label="Предыдущая книга" onClick={() => shift(-1)}>
+          ←
+        </button>
+        <div aria-live="polite">
+          <a key={title} href={url}>
+            <h3>{title}</h3>
+            <span>
+              О книге <Arrow />
+            </span>
+          </a>
+        </div>
+        <button aria-label="Следующая книга" onClick={() => shift(1)}>
+          →
+        </button>
+      </div>
+    </section>
+  );
+}
 function App() {
   return (
     <>
       <main>
         <Hero />
         <section id="about" className="profile-spread">
-          <Wall />
-          <div>
-            <h2>Руслан Молодцов</h2>
-            <p className="lead">
-              Клинический психолог, преподаватель и&nbsp;автор книг. Основатель
-              института «Образ Мысли» и&nbsp;реабилитационного центра «Ключи».
-            </p>
-            <a href="#bio" className="line">
-              Профессиональный путь <Arrow />
-            </a>
+          <div className="intro">
+            <h2>
+              Руслан
+              <br />
+              Молодцов
+            </h2>
+            <div>
+              <p className="lead">
+                Клинический психолог, преподаватель и&nbsp;автор книг.
+                Основатель института «Образ Мысли» и&nbsp;реабилитационного
+                центра «Ключи».
+              </p>
+              <a href="#bio" className="line">
+                Профессиональный путь <Arrow />
+              </a>
+            </div>
           </div>
+          <Wall />
           <div className="numbers">
             {[
               ["25+", "лет практики"],
@@ -265,43 +379,9 @@ function App() {
             ))}
           </div>
         </section>
-        <section className="pad projects" id="projects">
-          <h2>Проекты</h2>
-          <div className="tiles">
-            {projects.map(([title, type, text, img, url]) => (
-              <a className="tile" href={url} key={title}>
-                <div className="frame">
-                  <ProjectArt img={img} />
-                  <span>
-                    <Arrow />
-                  </span>
-                </div>
-                <small>{type}</small>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </a>
-            ))}
-          </div>
-        </section>
+        <Projects />
         <Family />
-        <section id="books" className="book-spread">
-          <Wall library />
-          <div className="reading">
-            <h2>Книги</h2>
-            {books.map(([title, text, url]) => (
-              <a href={url} key={title}>
-                <h3>
-                  {title}
-                  <Arrow />
-                </h3>
-                <p>{text}</p>
-              </a>
-            ))}
-            <a className="line" href={institute + "/shop"}>
-              Все книги <Arrow />
-            </a>
-          </div>
-        </section>
+        <Books />
         <section id="media" className="media">
           <img
             loading="lazy"
