@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   bio,
   books,
@@ -150,13 +150,98 @@ function Family() {
     </section>
   );
 }
+const strips = [
+  ["group.webp", "lake.jpg", "institute.jpg", "wave.jpg"],
+  ["river.jpg", "ruslan.webp", "wave.jpg", "lake.jpg"],
+  ["wave.jpg", "institute.jpg", "woods.jpg", "river.jpg"],
+  ["lake.jpg", "woods.jpg", "wave.jpg", "ruslan.webp"],
+];
+function Wall({ library = false }: { library?: boolean }) {
+  const [paused, set] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      el.classList.toggle("away", !entry.isIntersecting),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const lines = library
+    ? [0, 1, 2].map((n) => books.map((_, i) => books[(i + n) % 3][3] + ".webp"))
+    : strips;
+  return (
+    <div
+      ref={ref}
+      className={
+        "wall " + (paused ? "paused " : "") + (library ? "paperwall" : "")
+      }
+    >
+      <div className="vanish" aria-hidden="true">
+        <div className="plane">
+          {lines.map((row, i) => (
+            <div className="reel" key={i}>
+              {[...row, ...row, ...row].map((src, j) => (
+                <div className={"still " + src.split(".")[0]} key={j}>
+                  <img loading="lazy" src={asset(src)} alt="" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        className="freeze"
+        onClick={() => set(!paused)}
+        aria-label={
+          (paused ? "Запустить" : "Остановить") +
+          (library ? " движение обложек" : " движение фотографий")
+        }
+      >
+        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+      </button>
+    </div>
+  );
+}
+function ProjectArt({ img }: { img: string }) {
+  if (img === "system")
+    return (
+      <div className="system-art" aria-hidden="true">
+        <div className="orbit">
+          {Array.from({ length: 29 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                transform:
+                  "rotate(" +
+                  (i * 4.4 - 62) +
+                  "deg) translateX(" +
+                  (i - 14) * 1.25 +
+                  "%)",
+              }}
+            />
+          ))}
+        </div>
+        <b>Система</b>
+      </div>
+    );
+  if (img === "keyhole")
+    return (
+      <div className="key-art" aria-hidden="true">
+        <img src={asset("river.jpg")} alt="" loading="lazy" />
+      </div>
+    );
+  return <img loading="lazy" src={asset(img)} alt="" />;
+}
+
 function App() {
   return (
     <>
       <main>
         <Hero />
-        <section id="about" className="pad about">
-          <small>Обо мне</small>
+        <section id="about" className="profile-spread">
+          <Wall />
           <div>
             <h2>Руслан Молодцов</h2>
             <p className="lead">
@@ -186,7 +271,7 @@ function App() {
             {projects.map(([title, type, text, img, url]) => (
               <a className="tile" href={url} key={title}>
                 <div className="frame">
-                  <img loading="lazy" src={asset(img)} alt="" />
+                  <ProjectArt img={img} />
                   <span>
                     <Arrow />
                   </span>
@@ -199,29 +284,22 @@ function App() {
           </div>
         </section>
         <Family />
-        <section id="books" className="pad books">
-          <div className="row">
+        <section id="books" className="book-spread">
+          <Wall library />
+          <div className="reading">
             <h2>Книги</h2>
-            <a href={institute + "/shop"} className="line">
-              Все книги <Arrow />
-            </a>
-          </div>
-          <div className="shelf">
-            {books.map(([title, text, url, img]) => (
+            {books.map(([title, text, url]) => (
               <a href={url} key={title}>
-                <div className="cover">
-                  <img
-                    loading="lazy"
-                    src={asset(img + ".webp")}
-                    alt={"Обложка книги «" + title + "»"}
-                  />
-                </div>
                 <h3>
-                  {title} <Arrow />
+                  {title}
+                  <Arrow />
                 </h3>
                 <p>{text}</p>
               </a>
             ))}
+            <a className="line" href={institute + "/shop"}>
+              Все книги <Arrow />
+            </a>
           </div>
         </section>
         <section id="media" className="media">
