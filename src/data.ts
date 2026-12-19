@@ -125,3 +125,10 @@ export const resources = [
   ],
   ["Оливия и зелье счастья", "Сказка для семейного чтения", "/content/olivia"],
 ];
+
+export const socials = {
+  Instagram: "https://www.instagram.com/ruslan_molodtsov/",
+  YouTube: "https://www.youtube.com/channel/UCCYP07tLCGO0TvRQ1KFuEyQ",
+  Telegram: "https://t.me/obrazmisli01",
+  RUTUBE: "https://rutube.ru/channel/42076373/",
+};

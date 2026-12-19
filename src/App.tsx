@@ -1,19 +1,17 @@
+import { Career, Footer } from "./Closing";
 import { useEffect, useRef, useState } from "react";
 import {
-  bio,
   books,
   institute,
   interview,
-  keys,
   nav,
-  profile,
   projects,
   resources,
   steps,
   teen,
 } from "./data";
 import { images } from "./images";
-import { asset, link, personPages } from "./pages";
+import { asset, link } from "./pages";
 function Arrow() {
   return (
     <svg
@@ -457,56 +455,7 @@ function App() {
             </a>
           </div>
         </section>
-        <section id="bio" className="pad split">
-          <div>
-            <small>Руслан Викторович Молодцов</small>
-            <h2>
-              Профессиональный
-              <br />
-              путь
-            </h2>
-          </div>
-          <div>
-            <article>
-              <h3>Практика и преподавание</h3>
-              <p>
-                Руслан Викторович Молодцов — клинический психолог и
-                преподаватель высшей школы. Работает с зависимостями и семейными
-                отношениями. В институте «Образ Мысли» обучает психологов
-                консультированию.
-              </p>
-              <a className="line" href={personPages[1]}>
-                Профиль в центре «Ключи» <Arrow />
-              </a>
-            </article>
-            {bio.map(([y, t, d]) => (
-              <article key={y}>
-                <small>{y}</small>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </article>
-            ))}
-            <article>
-              <small>Профессиональное сообщество</small>
-              <h3>Профессиональная психотерапевтическая лига</h3>
-              <p>
-                Действительный член, тренер и супервизор межрегионального
-                класса.
-              </p>
-              <a className="line" href={personPages[2]}>
-                Профиль в «Образе Мысли» <Arrow />
-              </a>
-            </article>
-            <article>
-              <small>Преподавание</small>
-              <h3>Российский университет дружбы народов</h3>
-              <p>Программа «Психология зависимостей: современный подход».</p>
-              <a className="line" href={profile}>
-                Профиль на сайте РУДН <Arrow />
-              </a>
-            </article>
-          </div>
-        </section>
+        <Career />
         <section className="pad split papers" id="library">
           <h2>Публикации</h2>
           <div>
@@ -522,44 +471,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="pad" id="contacts">
-        <h2>Связаться</h2>
-        <div>
-          {[
-            [
-              "Индивидуальная консультация",
-              "Запись через центр «Ключи»",
-              keys + "/teem/ruslan-molodcov",
-            ],
-            [
-              "Помощь подростку",
-              "Консультация для семьи",
-              teen + "/konsultaciya-psihologa",
-            ],
-            [
-              "Сотрудничество и медиа",
-              "welcome@obrazm.ru · институт «Образ Мысли»",
-              "mailto:welcome@obrazm.ru",
-            ],
-          ].map(([t, d, u]) => (
-            <a href={u} key={t}>
-              <h3>
-                {t}
-                <Arrow />
-              </h3>
-              <p>{d}</p>
-            </a>
-          ))}
-        </div>
-        <div className="row">
-          <a className="logo" href="#top">
-            Молодцов
-          </a>
-          <a href="#top" className="line">
-            Наверх ↑
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { renderToString, renderToStaticMarkup } from "react-dom/server";
 import App from "./App";
-import { books, keys, teen, institute } from "./data";
+import { books, keys, teen, institute, socials } from "./data";
 import { Page, personPages, meta, names, type Slug } from "./pages";
 import { images } from "./images";
 const base = process.env.SITE_URL?.trim().replace(/\/+$/, "");
@@ -48,7 +48,7 @@ for (const slug of Object.keys(meta) as Slug[]) {
     additionalName: "Викторович",
     familyName: "Молодцов",
     jobTitle: "Клинический психолог",
-    sameAs: personPages,
+    sameAs: [...personPages, ...Object.values(socials)],
     url: root,
     image: [image("ruslan.webp"), image("rudn.jpg"), image("lecture.webp")],
     alumniOf: {
