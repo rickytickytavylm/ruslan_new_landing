@@ -1650,12 +1650,15 @@ a.attribution:hover {
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 34px 14px;
+    gap: 52px 14px;
     padding-top: 46px;
   }
   .footer-profile,
   .footer-column:last-child {
     grid-column: 1/-1;
+  }
+  .footer-column h2 {
+    margin-bottom: 1.1em;
   }
   .footer-profile p {
     font-size: 18px;

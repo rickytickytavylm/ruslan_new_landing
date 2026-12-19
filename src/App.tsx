@@ -143,6 +143,7 @@ function Hero() {
 }
 function Family() {
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0);
   return (
     <section className="family pad" id="family">
       <div>
@@ -154,13 +155,13 @@ function Family() {
       </div>
       <img
         loading="lazy"
-        src={asset(steps[active][2])}
+        src={asset(steps[shown][2])}
         alt={
           [
             "Комната для групповых встреч",
             "Учебный класс центра",
             "Здание центра в Подмосковье",
-          ][active]
+          ][shown]
         }
       />
       <div className="steps">
@@ -169,7 +170,11 @@ function Family() {
             <button
               aria-expanded={i === active}
               aria-controls={"part" + i}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                const next = i === active ? -1 : i;
+                setActive(next);
+                if (next >= 0) setShown(next);
+              }}
             >
               {title}
               <span>{i === active ? "−" : "+"}</span>
