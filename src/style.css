@@ -1522,6 +1522,8 @@ a.attribution:hover {
 .footer-column h2 {
   font-size: clamp(18px, 1.46vw, 32px);
   font-weight: 530;
+  /* Global h2 tracking (-0.075em) merges "О Руслане" into one word. */
+  letter-spacing: -0.015em;
   margin-bottom: 0.75em;
 }
 .footer-column a {
