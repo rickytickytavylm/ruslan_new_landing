@@ -4,14 +4,14 @@ export const images: Record<
 > = {
   "molodtsov-hero-4k.webp": {
     file: "ruslan-molodtsov-klinicheskiy-psiholog.webp",
-    width: 3840,
-    height: 2160,
+    width: 2560,
+    height: 1440,
     alt: "Руслан Молодцов, клинический психолог",
   },
   "molodtsov-hero-mobile-4k.webp": {
     file: "ruslan-molodtsov-portret.webp",
-    width: 2160,
-    height: 3840,
+    width: 1170,
+    height: 2080,
     alt: "Руслан Молодцов, портрет",
   },
   "ruslan.webp": {

@@ -77,16 +77,16 @@ function Hero() {
       <picture>
         <source
           media="(max-aspect-ratio: 1/1)"
-          width={2160}
-          height={3840}
+          width={1170}
+          height={2080}
           srcSet={asset("molodtsov-hero-mobile-4k.webp")}
         />
         <img
           fetchPriority="high"
           src={asset("molodtsov-hero-4k.webp")}
           alt="Руслан Молодцов, клинический психолог"
-          width={3840}
-          height={2160}
+          width={2560}
+          height={1440}
         />
       </picture>
       <header>
