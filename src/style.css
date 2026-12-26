@@ -476,7 +476,8 @@ p {
   .hero picture {
     left: 16%;
     width: 100%;
-    mask-image: linear-gradient(90deg, transparent, #000 12%);
+    /* No mask: masked layers in the Telegram/iOS WebView rasterize blurry and
+       freeze until reload. The gradient below fades the edge the same way. */
   }
   .hero img {
     object-position: 29% 42%;
@@ -484,6 +485,7 @@ p {
   }
   .hero:after {
     background:
+      linear-gradient(90deg, #c9c9c9, transparent 18%),
       linear-gradient(90deg, #0007, transparent 66%),
       linear-gradient(#0003, transparent 57%, #0001);
   }
@@ -519,10 +521,13 @@ p {
 .hero[data-crop="wide"] picture {
   top: 9%;
   height: 91%;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 13%),
-    linear-gradient(transparent, #000 13%);
-  mask-composite: intersect;
+}
+.hero[data-crop="wide"]:after {
+  background:
+    linear-gradient(90deg, #c9c9c9, transparent 18%),
+    linear-gradient(#c9c9c9, transparent 13%),
+    linear-gradient(90deg, #0007, transparent 66%),
+    linear-gradient(#0003, transparent 57%, #0001);
 }
 @media (max-aspect-ratio: 1/2) {
   .hero:not([data-crop]) img {
@@ -538,10 +543,13 @@ p {
   .hero:not([data-crop]) picture {
     top: 9%;
     height: 91%;
-    mask-image:
-      linear-gradient(90deg, transparent, #000 13%),
-      linear-gradient(transparent, #000 13%);
-    mask-composite: intersect;
+  }
+  .hero:not([data-crop]):after {
+    background:
+      linear-gradient(90deg, #c9c9c9, transparent 18%),
+      linear-gradient(#c9c9c9, transparent 13%),
+      linear-gradient(90deg, #0007, transparent 66%),
+      linear-gradient(#0003, transparent 57%, #0001);
   }
 }
 @media (max-width: 720px) {

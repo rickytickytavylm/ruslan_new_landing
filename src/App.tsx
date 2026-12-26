@@ -52,7 +52,25 @@ function Hero() {
     };
     sync();
     window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
+    // Telegram/iOS WebView can show a stale low-res raster snapshot and never
+    // repaint (page looks smeared until reload). Nudge a repaint on every
+    // show — load, bfcache restore, tab return and once fonts settle.
+    const repaint = () => {
+      node.style.transform = "translateZ(0)";
+      requestAnimationFrame(() => {
+        node.style.transform = "";
+      });
+    };
+    window.addEventListener("load", repaint);
+    window.addEventListener("pageshow", repaint);
+    document.addEventListener("visibilitychange", repaint);
+    document.fonts?.ready.then(repaint);
+    return () => {
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("load", repaint);
+      window.removeEventListener("pageshow", repaint);
+      document.removeEventListener("visibilitychange", repaint);
+    };
   }, []);
   return (
     <section ref={hero} className="hero" id="top">
